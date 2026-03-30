@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kalciumbevitel-szamolo</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 40px; background:#f7f7f7; }
+  h1 { margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #eee; }
+  input, select { padding: 6px; font-size: 14px; }
+  button { padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  .result { font-size: 18px; margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Kalciumbevitel-szamolo</h1>
+
+<table>
+  <tr>
+    <th>Élelmiszer</th>
+    <th>Mennyiség (g)</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td>
+      <select id="food">
+        <option value="1400">Mák</option>
+        <option value="1100">Parmezán</option>
+        <option value="1000">Ementáli sajt</option>
+        <option value="975">Szezámmag</option>
+        <option value="750">Trappista sajt</option>
+        <option value="700">Medve sajt</option>
+        <option value="700">Gouda sajt</option>
+        <option value="500">Juhtúró</option>
+        <option value="500">Mozzarella</option>
+        <option value="150">Mascarpone</option>
+        <option value="490">Feta sajt</option>
+        <option value="450">Camembert</option>
+        <option value="380">Szardínia (szálkával)</option>
+        <option value="260">Mandula</option>
+        <option value="255">Lenmag</option>
+        <option value="160">Szárított füge</option>
+        <option value="150">Fodros kel</option>
+        <option value="120">Tej 1,4%</option>
+        <option value="120">Kefír</option>
+        <option value="120">Joghurt</option>
+        <option value="110">Görög joghurt</option>
+        <option value="100">Dió</option>
+        <option value="90">Túró</option>
+        <option value="50">Brokkoli</option>
+        <option value="50">Zabpehely</option>
+        <option value="25">Pisztráng</option>
+        <option value="10">Tonhal (tonno)</option>
+      </select>
+    </td>
+    <td><input type="number" id="grams" placeholder="pl. 150" /></td>
+    <td><button onclick="addFood()">Hozzáad</button></td>
+  </tr>
+</table>
+
+<table id="list">
+  <tr>
+    <th>Élelmiszer</th>
+    <th>Gramm</th>
+    <th>Kalcium (mg)</th>
+  </tr>
+</table>
+
+<div class="result" id="total">Összesen: 0 mg</div>
+
+<script>
+let total = 0;
+
+function addFood() {
+  const select = document.getElementById('food');
+  const grams = parseFloat(document.getElementById('grams').value);
+
+  if (!grams) return;
+
+  const calciumPer100 = parseFloat(select.value);
+  const calcium = calciumPer100 * grams / 100;
+
+  total += calcium;
+
+  const table = document.getElementById('list');
+  const row = table.insertRow();
+  row.insertCell(0).innerText = select.options[select.selectedIndex].text;
+  row.insertCell(1).innerText = grams;
+  row.insertCell(2).innerText = calcium.toFixed(1);
+
+  document.getElementById('total').innerText = "Összesen: " + total.toFixed(1) + " mg";
+  document.getElementById('grams').value = '';
+}
+</script>
+
+</body>
+</html>
